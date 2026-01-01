@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M Digital Ages - Coming Soon</title>
+    <meta name="description" content="M Digital Ages - Digital transformation and innovation coming January 5, 2026">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Inter', sans-serif;
+            background: 
+                linear-gradient(135deg, rgba(0,0,0,0.02) 0%, transparent 50%, rgba(255,255,255,0.1) 100%),
+                linear-gradient(45deg, #f8f9fa 0%, #e9ecef 25%, #ffffff 50%, #f1f3f4 75%, #e8eaed 100%);
+            background-attachment: fixed;
+            color: #1a1a1a;
+            overflow-x: hidden;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+        }
+        
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(90deg, transparent 0%, rgba(0,0,0,0.03) 50%, transparent 100%),
+                linear-gradient(0deg, transparent 0%, rgba(0,0,0,0.02) 50%, transparent 100%),
+                radial-gradient(circle at 25% 25%, rgba(0,0,0,0.02) 1px, transparent 1px),
+                radial-gradient(circle at 75% 75%, rgba(0,0,0,0.02) 1px, transparent 1px);
+            background-size: 100px 100px, 100px 100px, 50px 50px, 50px 50px;
+            background-position: 0 0, 0 0, 0 0, 25px 25px;
+            pointer-events: none;
+            z-index: 1;
+            animation: backgroundShift 20s ease-in-out infinite;
+        }
+        
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: 
+                radial-gradient(ellipse at top left, rgba(0,0,0,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at bottom right, rgba(0,0,0,0.05) 0%, transparent 50%),
+                radial-gradient(ellipse at center, transparent 0%, rgba(255,255,255,0.1) 100%);
+            pointer-events: none;
+            z-index: 1;
+        }
+        
+        .container {
+            text-align: center;
+            max-width: 800px;
+            padding: 2rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .logo {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, #000000 0%, #4a4a4a 50%, #000000 100%);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 4s ease-in-out infinite;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .tagline {
+            font-size: 1.1rem;
+            font-weight: 300;
+            color: #666;
+            margin-bottom: 3rem;
+            letter-spacing: 0.5px;
+        }
+        
+        .countdown-container {
+            margin: 3rem 0;
+            position: relative;
+        }
+        
+        .countdown {
+            display: flex;
+            justify-content: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .time-unit {
+            background: rgba(255, 255, 255, 0.9);
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            border-radius: 12px;
+            padding: 1.5rem 1rem;
+            min-width: 120px;
+            position: relative;
+            backdrop-filter: blur(10px);
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+        }
+        
+        .time-unit:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            border-color: rgba(0, 0, 0, 0.2);
+        }
+        
+        .time-unit::before {
+            content: '';
+            position: absolute;
+            top: -1px;
+            left: -1px;
+            right: -1px;
+            bottom: -1px;
+            background: linear-gradient(45deg, transparent, rgba(0, 0, 0, 0.05), transparent);
+            border-radius: 12px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+        
+        .time-unit:hover::before {
+            opacity: 1;
+        }
+        
+        .number {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            display: block;
+            line-height: 1;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+        
+        .label {
+            font-size: 0.9rem;
+            font-weight: 400;
+            color: #666;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-top: 0.5rem;
+        }
+        
+        .launch-date {
+            font-size: 1rem;
+            color: #888;
+            margin-top: 2rem;
+            font-weight: 300;
+        }
+        
+        .preview-text {
+            margin-top: 2rem;
+            font-size: 1rem;
+            color: #888;
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+        
+        .preview-text p {
+            margin: 0;
+        }
+        
+        .contact-info {
+            margin-top: 3rem;
+            font-size: 0.9rem;
+            color: #999;
+            font-weight: 300;
+        }
+        
+        .contact-info p {
+            margin: 0.5rem 0;
+        }
+        
+        .contact-info a {
+            color: #666;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+        
+        .contact-info a:hover {
+            color: #333;
+        }
+        
+        .background-pattern {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            opacity: 0.15;
+        }
+        
+        .pattern-element {
+            position: absolute;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(0,0,0,0.1) 0%, rgba(0,0,0,0.05) 30%, rgba(255,255,255,0.1) 70%, transparent 100%);
+            animation: float 8s ease-in-out infinite;
+            filter: blur(1px);
+        }
+        
+        .pattern-element::before {
+            content: '';
+            position: absolute;
+            top: 10%;
+            left: 10%;
+            right: 10%;
+            bottom: 10%;
+            border-radius: 50%;
+            background: linear-gradient(45deg, transparent 0%, rgba(0,0,0,0.03) 50%, transparent 100%);
+            animation: pulse 4s ease-in-out infinite;
+        }
+        
+        .pattern-element:nth-child(1) {
+            width: 300px;
+            height: 300px;
+            top: 10%;
+            left: 5%;
+            animation-delay: 0s;
+        }
+        
+        .pattern-element:nth-child(2) {
+            width: 200px;
+            height: 200px;
+            top: 50%;
+            right: 10%;
+            animation-delay: 3s;
+        }
+        
+        .pattern-element:nth-child(3) {
+            width: 150px;
+            height: 150px;
+            bottom: 20%;
+            left: 15%;
+            animation-delay: 6s;
+        }
+        
+        .pattern-element:nth-child(4) {
+            width: 100px;
+            height: 100px;
+            top: 30%;
+            right: 30%;
+            animation-delay: 2s;
+        }
+        
+        .pattern-element:nth-child(5) {
+            width: 80px;
+            height: 80px;
+            bottom: 40%;
+            right: 20%;
+            animation-delay: 5s;
+        }
+        
+        @keyframes gradientShift {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
+        
+        @keyframes backgroundShift {
+            0%, 100% { 
+                background-position: 0% 0%, 0% 0%, 0% 0%, 25px 25px;
+                opacity: 1;
+            }
+            50% { 
+                background-position: 100% 100%, 100% 100%, 50px 50px, 75px 75px;
+                opacity: 0.8;
+            }
+        }
+        
+        @keyframes pulse {
+            0%, 100% { 
+                opacity: 0.3;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.6;
+                transform: scale(1.1);
+            }
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px) translateX(0px) rotate(0deg); }
+            33% { transform: translateY(-30px) translateX(15px) rotate(120deg); }
+            66% { transform: translateY(15px) translateX(-15px) rotate(240deg); }
+        }
+        
+        @media (max-width: 768px) {
+            .logo {
+                font-size: 2rem;
+            }
+            
+            .countdown {
+                gap: 1rem;
+            }
+            
+            .time-unit {
+                min-width: 80px;
+                padding: 1rem 0.5rem;
+            }
+            
+            .number {
+                font-size: 2rem;
+            }
+            
+            .label {
+                font-size: 0.8rem;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 1rem;
+            }
+            
+            .countdown {
+                gap: 0.5rem;
+            }
+            
+            .time-unit {
+                min-width: 70px;
+                padding: 0.8rem 0.3rem;
+            }
+            
+            .number {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="background-pattern">
+        <div class="pattern-element"></div>
+        <div class="pattern-element"></div>
+        <div class="pattern-element"></div>
+        <div class="pattern-element"></div>
+        <div class="pattern-element"></div>
+    </div>
+    
+    <div class="container">
+        <h1 class="logo">M Digital Ages</h1>
+        <p class="tagline">Fullstack Developer • Photographer • Artist</p>
+        
+        <div class="countdown-container">
+            <div class="countdown" id="countdown">
+                <div class="time-unit">
+                    <span class="number" id="days">00</span>
+                    <span class="label">Days</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="hours">00</span>
+                    <span class="label">Hours</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="minutes">00</span>
+                    <span class="label">Minutes</span>
+                </div>
+                <div class="time-unit">
+                    <span class="number" id="seconds">00</span>
+                    <span class="label">Seconds</span>
+                </div>
+            </div>
+            
+            <p class="launch-date">Something amazing is coming January 5, 2026</p>
+        </div>
+        
+        <div class="preview-text">
+            <p>New portfolio experiences • Creative projects • Digital innovations</p>
+        </div>
+        
+        <div class="contact-info">
+            <p>Based in Kuala Lumpur, Malaysia</p>
+            <p><a href="mailto:admin@mdigitalages.my">admin@mdigitalages.my</a></p>
+        </div>
+    </div>
+    
+    <script>
+        // Set the countdown date to January 5, 2026
+        const countdownDate = new Date('January 5, 2026 00:00:00').getTime();
+        
+        function updateCountdown() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            
+            if (distance < 0) {
+                // Countdown finished
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                document.querySelector('.launch-date').textContent = 'We have launched!';
+                return;
+            }
+            
+            // Calculate time units
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            // Update the display with leading zeros
+            document.getElementById('days').textContent = days.toString().padStart(2, '0');
+            document.getElementById('hours').textContent = hours.toString().padStart(2, '0');
+            document.getElementById('minutes').textContent = minutes.toString().padStart(2, '0');
+            document.getElementById('seconds').textContent = seconds.toString().padStart(2, '0');
+        }
+        
+        // Update countdown immediately and then every second
+        updateCountdown();
+        setInterval(updateCountdown, 1000);
+        
+        // Add subtle animation to countdown numbers when they change
+        let previousValues = { days: '', hours: '', minutes: '', seconds: '' };
+        
+        function animateChange(elementId, newValue) {
+            const element = document.getElementById(elementId);
+            if (previousValues[elementId] !== newValue) {
+                element.style.transform = 'scale(1.1)';
+                element.style.transition = 'transform 0.2s ease';
+                setTimeout(() => {
+                    element.style.transform = 'scale(1)';
+                }, 200);
+                previousValues[elementId] = newValue;
+            }
+        }
+        
+        // Enhanced countdown with animations
+        function updateCountdownWithAnimation() {
+            const now = new Date().getTime();
+            const distance = countdownDate - now;
+            
+            if (distance < 0) {
+                document.getElementById('days').textContent = '00';
+                document.getElementById('hours').textContent = '00';
+                document.getElementById('minutes').textContent = '00';
+                document.getElementById('seconds').textContent = '00';
+                document.querySelector('.launch-date').textContent = 'We have launched!';
+                return;
+            }
+            
+            const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((distance % (1000 * 60)) / 1000);
+            
+            const daysStr = days.toString().padStart(2, '0');
+            const hoursStr = hours.toString().padStart(2, '0');
+            const minutesStr = minutes.toString().padStart(2, '0');
+            const secondsStr = seconds.toString().padStart(2, '0');
+            
+            animateChange('days', daysStr);
+            animateChange('hours', hoursStr);
+            animateChange('minutes', minutesStr);
+            animateChange('seconds', secondsStr);
+            
+            document.getElementById('days').textContent = daysStr;
+            document.getElementById('hours').textContent = hoursStr;
+            document.getElementById('minutes').textContent = minutesStr;
+            document.getElementById('seconds').textContent = secondsStr;
+        }
+        
+        // Replace the simple countdown with the animated version
+        updateCountdownWithAnimation();
+        setInterval(updateCountdownWithAnimation, 1000);
+    </script>
+</body>
+</html>
